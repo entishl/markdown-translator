@@ -53,12 +53,30 @@ node bin/cli.js
 
 **Option A: Environment Variable (Recommended)**
 
+Set it in your shell's configuration file (e.g., `.bashrc`, `.zshrc`):
 ```bash
 export GEMINI_API_KEY="your-api-key-here"
 ```
 
-**Option B: Command Line Argument**
+**Option B: .env File (Local Setup)**
 
+For local development, you can create a `.env` file by copying the provided example. This method is convenient and keeps your API key out of version control.
+
+1.  **Copy the example file:**
+    ```bash
+    cp env.example .env
+    ```
+
+2.  **Edit the `.env` file:**
+    Open the newly created `.env` file and replace the placeholder with your actual API key.
+    ```dotenv
+    # .env
+    GEMINI_API_KEY="your-api-key-here"
+    ```
+
+**Option C: Command Line Argument**
+
+Pass the key directly with the `--key` option. This method overrides environment variables and `.env` files.
 ```bash
 md-translate translate -i file.md -l Spanish --key your-api-key-here
 ```
