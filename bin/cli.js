@@ -1,12 +1,21 @@
 #!/usr/bin/env node
 
 import path from 'path';
+import { fileURLToPath } from 'url';
 
 import chalk from 'chalk';
 import { Command } from 'commander';
 import fs from 'fs-extra';
 import ora from 'ora';
+import dotenv from 'dotenv';
 
+// Load environment variables from .env file
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const envPath = path.join(__dirname, '..', '.env');
+
+// Try to load .env file, but don't fail if it doesn't exist
+dotenv.config({ path: envPath });
 
 import MarkdownTranslator from '../src/translator.js';
 
